@@ -2,828 +2,263 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Alejandro Guerra Portfolio</title>
-<meta name="description" content="Computer science at Colorado College. Co-founder and CTO of Vesult. I design the controls around AI agents: what they may touch, what gets checked before they run, and the record they leave behind.">
-<meta property="og:title" content="Alejandro Guerra Portfolio">
-<meta property="og:description" content="Vesult, Governed Meta-Factory and Bounded Admission: controls around AI agents, with architecture, numbers and limits.">
-<meta name="theme-color" content="#08090B">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B0D0F'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='700' text-anchor='middle' fill='%23F0B84A'%3EA%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alejandro Guerra</title>
+<meta name="description" content="CS at Colorado College, co-founder and CTO of Vesult. I build the fences around AI agents: what they can touch, what gets checked before they run, and a record of what they did.">
+<meta property="og:title" content="Alejandro Guerra">
+<meta property="og:description" content="I build the fences around AI agents: what they can touch, what gets checked before they run, and a record of what they did.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' text-anchor='middle' fill='%23fff'%3EAG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
-<script>
-  // Scroll and typing animations only run when the browser can undo the hidden state.
-  if (window.IntersectionObserver && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");
-</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap">
 <style>
-/* Single dark theme. One idea per screen: a headline, a picture, three highlights,
-   and the full write-up folded away for people who want it. */
-:root {
-  color-scheme: dark;
-  --bg: #08090B;
-  --surface: #101317;
-  --surface2: #171C22;
-  --ink: #EEF1F4;
-  --soft: #B3BDC8;
-  --muted: #7F8A96;
-  --line: rgba(255, 255, 255, 0.09);
-  --line2: rgba(255, 255, 255, 0.16);
-  --accent: #F0B84A;
-  --allow: #58C98B;
-  --deny: #F26D5F;
-  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
-  --sans: "Inter", "Segoe UI", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-}
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.7 var(--sans); overflow-x: hidden; -webkit-text-size-adjust: 100%; }
-a { color: var(--accent); text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-[hidden] { display: none !important; }
-.wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding-inline: 24px; }
-h1, h2, h3 { font-family: var(--display); font-weight: 700; }
-code { font: 500 0.88em var(--mono); background: var(--surface2); border-radius: 5px; padding: 2px 6px; overflow-wrap: anywhere; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #fff;
+  color: #111;
+  font-family: Geist, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+p { margin: 0; }
+a { color: #1D4ED8; text-underline-offset: 3px; }
+a:hover { color: #1E3A8A; }
+.mono { font-family: "Geist Mono", ui-monospace, Menlo, Consolas, monospace; }
 
-/* top bar */
-.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: rgba(8, 9, 11, 0.74); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-.top .wrap { display: flex; align-items: center; gap: 20px; height: 66px; }
-.logo { margin-right: auto; font: 700 19px var(--mono); color: var(--ink); text-decoration: none; }
-.cur { color: var(--accent); }
-.menu { display: flex; gap: 4px; }
-.menu a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 13px; border-radius: 999px; }
-.menu a:hover { color: var(--ink); }
-.menu a[aria-current="true"] { color: var(--ink); background: var(--surface2); }
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 72px 40px 120px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 64px;
+}
 
-.btn { display: inline-flex; align-items: center; gap: 9px; padding: 13px 24px; border-radius: 999px; border: 1px solid var(--line2); color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: none; transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
-.btn:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.4); }
-.btn svg { width: 18px; height: 18px; }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #0B0D0F; box-shadow: 0 14px 40px -16px rgba(240, 184, 74, 0.8); }
-.btn.sm { padding: 7px 17px; font-size: 14px; }
+aside {
+  flex: 1 1 260px;
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+aside .photo { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: #EDEDED; display: block; }
+h1 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.role { font-size: 15px; line-height: 1.55; color: #444; }
+.contact { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
 
-/* hero */
-.hero { position: relative; isolation: isolate; padding-block: 96px 72px; }
-.hero::before, .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.hero::before { background: radial-gradient(46% 60% at 18% 22%, rgba(240, 184, 74, 0.17), transparent 70%), radial-gradient(40% 55% at 85% 45%, rgba(60, 143, 224, 0.15), transparent 70%); }
-.hero::after { background: radial-gradient(rgba(238, 241, 244, 0.09) 1px, transparent 1px) 0 0 / 28px 28px; -webkit-mask-image: radial-gradient(70% 80% at 50% 30%, #000, transparent); mask-image: radial-gradient(70% 80% at 50% 30%, #000, transparent); }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; align-items: center; }
-.pill { display: inline-flex; align-items: center; gap: 9px; padding: 7px 15px; border-radius: 999px; border: 1px solid var(--line2); background: rgba(16, 19, 23, 0.8); color: var(--ink); font: 500 13px var(--mono); text-decoration: none; }
-.pill svg, .vlink svg { width: 16px; height: 16px; fill: #fff; }
-.pill:hover { border-color: var(--accent); }
-h1 { margin: 26px 0 24px; font-size: clamp(54px, 8.6vw, 100px); line-height: 0.95; letter-spacing: -0.04em; }
-h1 span { display: block; }
-h1 .last { background: linear-gradient(100deg, #F0B84A 10%, #FFE3AC 50%, #F0B84A 90%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.06em; }
-.tagline { margin: 0 0 14px; max-width: 22ch; font: 500 clamp(23px, 2.6vw, 31px)/1.3 var(--display); letter-spacing: -0.01em; }
-.tagline em { font-style: normal; color: var(--accent); }
-.subline { margin: 0 0 34px; max-width: 44ch; color: var(--soft); }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; }
-.school { margin: 30px 0 0; color: var(--muted); font-size: 14px; }
+main {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+.lede { font-size: 24px; line-height: 1.45; font-weight: 500; letter-spacing: -0.01em; }
 
-/* terminal window */
-.window { border: 1px solid var(--line2); border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, #13181E, #0B0E11); box-shadow: 0 50px 90px -45px rgba(0, 0, 0, 0.9), 0 0 80px -30px rgba(60, 143, 224, 0.35); }
-.window .bar { display: flex; align-items: center; gap: 7px; padding: 13px 18px; border-bottom: 1px solid var(--line); color: var(--muted); font: 400 12px var(--mono); }
-.window .bar i { width: 11px; height: 11px; border-radius: 50%; background: #2A323C; }
-.window .bar span { margin-left: 8px; }
-.window .body { padding: 22px 24px 26px; font: 400 13.5px/2 var(--mono); }
-.ln { display: flex; justify-content: space-between; gap: 12px; }
-.ln.gap { margin-top: 14px; }
-.ln .dim { color: var(--muted); }
-.ln .p { color: var(--accent); }
-.verdict { display: inline-block; margin-top: 8px; padding: 5px 14px; border-radius: 8px; font-weight: 700; }
-.verdict.no { color: var(--deny); background: rgba(242, 109, 95, 0.13); border: 1px solid rgba(242, 109, 95, 0.45); }
-.verdict.ok { color: var(--allow); background: rgba(88, 201, 139, 0.13); border: 1px solid rgba(88, 201, 139, 0.45); }
-.caption { margin: 12px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
-.js .ln { opacity: 0; animation: typein 0.4s ease forwards; animation-delay: calc(var(--i) * 0.24s + 0.2s); }
-@keyframes typein { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+h2 {
+  margin: 0 0 12px;
+  font: 400 12px "Geist Mono", ui-monospace, monospace;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.item {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 20px;
+  padding: 24px 0;
+  border-top: 1px solid #E2E2E2;
+}
+.item:last-child { border-bottom: 1px solid #E2E2E2; }
+.when { font-size: 13px; color: #555; padding-top: 3px; }
+.body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+h3 { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.35; }
+.body > p { color: #333; }
 
-/* big numbers */
-.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding-block: 8px 40px; }
-.stat { padding: 32px 30px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
-.stat b { display: block; font: 700 clamp(44px, 5.4vw, 66px)/1 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--accent); }
-.stat span { display: block; margin-top: 12px; color: var(--soft); font-size: 14.5px; line-height: 1.55; }
+details summary {
+  cursor: pointer;
+  color: #1D4ED8;
+  font-size: 15px;
+  width: fit-content;
+  list-style: none;
+}
+details summary::-webkit-details-marker { display: none; }
+details summary::after { content: " →"; }
+details[open] summary::after { content: " ↓"; }
+details summary:hover { color: #1E3A8A; text-decoration: underline; text-underline-offset: 3px; }
+details summary:focus-visible { outline: 2px solid #1D4ED8; outline-offset: 3px; }
+.more {
+  margin-top: 16px;
+  padding-left: 16px;
+  border-left: 1px solid #E2E2E2;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 15px;
+  color: #333;
+}
+.more h4 { margin: 0; font-size: 15px; font-weight: 600; color: #111; }
+.more ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.more pre {
+  margin: 0;
+  padding: 14px 16px;
+  background: #F5F5F5;
+  font: 13px/1.55 "Geist Mono", ui-monospace, monospace;
+  overflow-x: auto;
+}
 
-/* sections */
-.block { position: relative; padding-block: 130px; scroll-margin-top: 40px; border-top: 1px solid var(--line); }
-.block.tint { background: linear-gradient(180deg, #0C0F13, #08090B); }
-.eyebrow { margin: 0 0 18px; color: var(--accent); font: 500 12.5px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
-h2 { margin: 0 0 22px; max-width: 16ch; font-size: clamp(36px, 4.9vw, 58px); line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; }
-.intro { margin: 0 0 30px; max-width: 52ch; color: var(--soft); font-size: 19px; line-height: 1.7; }
-.chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.chips li { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line2); background: var(--surface); font: 500 13px var(--mono); }
-.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
-.split.flip > .viz { order: -1; }
-.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 72px; }
-.tile { position: relative; overflow: hidden; padding: 30px 28px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); transition: transform 0.25s ease, border-color 0.25s ease; }
-.tile:hover { transform: translateY(-4px); border-color: rgba(240, 184, 74, 0.45); }
-.spot::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(280px circle at var(--mx, -400px) var(--my, -400px), rgba(240, 184, 74, 0.11), transparent 70%); }
-.tile .i { display: block; width: 30px; height: 30px; margin-bottom: 22px; color: var(--accent); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
-.tile h3 { margin: 0 0 10px; font-size: 20px; line-height: 1.3; }
-.tile p { margin: 0; color: var(--soft); font-size: 15px; line-height: 1.7; }
-
-/* folded write-ups */
-.deep { margin-top: 18px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255, 255, 255, 0.015); }
-.deep summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 28px; cursor: pointer; list-style: none; font: 500 17px var(--display); }
-.deep summary::-webkit-details-marker { display: none; }
-.deep summary::after { content: "+"; color: var(--accent); font: 400 28px/1 var(--mono); }
-.deep[open] summary::after { content: "\2212"; }
-.deep summary:hover { color: var(--accent); }
-.deep-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 56px; padding: 14px 28px 36px; border-top: 1px solid var(--line); }
-.deep-body > div { min-width: 0; padding-top: 18px; }
-.deep-body .full { grid-column: 1 / -1; }
-.deep-body h4 { margin: 0 0 12px; color: var(--accent); font: 500 12px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
-.deep-body p { margin: 0 0 12px; color: var(--soft); font-size: 15.5px; }
-.deep-body ul { display: grid; gap: 12px; margin: 0; padding-left: 20px; color: var(--soft); font-size: 15.5px; }
-.deep-body li::marker { color: var(--accent); }
-.deep-body b { color: var(--ink); font-weight: 600; }
-pre { margin: 0; padding: 16px 18px; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font: 400 13px/1.75 var(--mono); }
-pre .ok { color: var(--allow); }
-pre .no { color: var(--deny); }
-
-/* vesult record */
-.vlink { display: inline-flex; align-items: center; gap: 9px; }
-.record { padding: 26px; border-radius: 20px; border: 1px solid var(--line2); background: linear-gradient(rgba(238, 241, 244, 0.045) 1px, transparent 1px) 0 0 / 100% 22px, linear-gradient(90deg, rgba(238, 241, 244, 0.045) 1px, transparent 1px) 0 0 / 22px 100%, #0E1114; box-shadow: 0 50px 90px -45px rgba(0, 0, 0, 0.9), 0 0 90px -35px rgba(255, 255, 255, 0.25); }
-.record .head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; font: 500 14px var(--mono); }
-.record .head svg { width: 26px; height: 26px; fill: #fff; }
-.sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.side { padding: 18px; border-radius: 14px; border: 1px solid var(--line2); background: var(--surface); }
-.side.obs { border-color: rgba(242, 109, 95, 0.55); }
-.side small { display: block; color: var(--muted); font: 500 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
-.side strong { display: block; margin: 10px 0; font: 700 23px/1.2 var(--display); }
-.side span { display: block; color: var(--muted); font: 400 12px/1.5 var(--mono); }
-.flag { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; margin-top: 14px; padding: 15px 18px; border-radius: 14px; border: 1px solid rgba(240, 184, 74, 0.5); background: rgba(240, 184, 74, 0.1); color: var(--accent); font: 700 13px var(--mono); }
-.flag span:last-child { font-weight: 400; }
-
-/* factory: lifecycle and hash chain */
-.life { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; }
-.life li { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line2); background: var(--surface); color: var(--soft); font: 500 11.5px var(--mono); }
-.js .life li { animation: step 7s ease infinite; animation-delay: calc(var(--i) * 1s); }
-@keyframes step { 0%, 13% { background: var(--accent); border-color: var(--accent); color: #0B0D0F; } 20%, 100% { background: var(--surface); } }
-.chain { padding: 22px; border-radius: 20px; border: 1px solid var(--line2); background: #0E1114; box-shadow: 0 50px 90px -45px rgba(0, 0, 0, 0.9); }
-.ev { padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font: 400 13px/1.8 var(--mono); transition: border-color 0.3s ease, background 0.3s ease; }
-.ev .t { margin-bottom: 4px; font-weight: 700; }
-.ev .row { display: flex; justify-content: space-between; gap: 12px; }
-.ev .row span:first-child { color: var(--muted); }
-.ev .row span:last-child { color: var(--accent); }
-.link { width: 2px; height: 20px; margin: 0 0 0 28px; background: linear-gradient(var(--accent), rgba(240, 184, 74, 0.2)); }
-.tamper { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
-.tamper button { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--deny); background: transparent; color: var(--deny); font: 600 14px var(--sans); cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
-.tamper button:hover { background: var(--deny); color: #0B0D0F; }
-.tamper output { font: 700 13px var(--mono); color: var(--allow); }
-.chain.broken .ev.e41 { border-color: var(--accent); }
-.chain.broken .ev.e42 { border-color: var(--deny); background: rgba(242, 109, 95, 0.1); }
-.chain.broken .e41 .row:last-child span:last-child, .chain.broken .e42 .row:nth-of-type(2) span:last-child { color: var(--deny); }
-.chain.broken .link { background: var(--deny); }
-.chain.broken output { color: var(--deny); }
-.chain.broken .tamper button { border-color: var(--line2); color: var(--ink); }
-.chain.broken .tamper button:hover { background: var(--surface2); }
-
-/* admission graph */
-.graph { display: block; width: 100%; height: auto; padding: 10px; border-radius: 20px; border: 1px solid var(--line2); background: #0E1114; box-shadow: 0 50px 90px -45px rgba(0, 0, 0, 0.9); }
-.graph text { font-family: var(--mono); fill: var(--ink); font-size: 10.5px; }
-.graph .dim { fill: var(--muted); font-size: 9.5px; }
-.graph .head { fill: var(--muted); font-size: 10px; letter-spacing: 0.1em; }
-.graph .node { fill: var(--surface); stroke: var(--line2); stroke-width: 1.2; }
-.graph .nodeA { fill: var(--surface); stroke: var(--accent); stroke-width: 1.4; }
-.graph .edgeBad { stroke: var(--deny); stroke-width: 1.8; fill: none; stroke-dasharray: 5 4; }
-.graph .edgeOk { stroke: var(--allow); stroke-width: 1.8; fill: none; stroke-dasharray: 5 4; }
-.graph .vdeny { fill: var(--deny); font-weight: 700; font-size: 15px; }
-.graph .vallow { fill: var(--allow); font-weight: 700; font-size: 15px; }
-.graph .tip { fill: var(--muted); }
-.js .graph .edgeBad, .js .graph .edgeOk { animation: march 0.9s linear infinite; }
-@keyframes march { to { stroke-dashoffset: -18; } }
-
-/* more work */
-.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; margin-top: 50px; }
-.big { position: relative; overflow: hidden; padding: 38px 34px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
-.big h3 { margin: 0 0 14px; font-size: 28px; line-height: 1.2; letter-spacing: -0.015em; }
-.big > p:not(.eyebrow) { margin: 0 0 22px; color: var(--soft); font-size: 16px; }
-.big .deep { margin-top: 24px; position: relative; z-index: 1; }
-.big .deep summary { padding: 15px 20px; font-size: 15px; }
-.big .deep-body { grid-template-columns: 1fr; gap: 14px; padding: 0 20px 22px; }
-
-/* how I work */
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 50px 0 0; padding: 0; list-style: none; }
-.steps li { padding: 30px 28px; border-top: 2px solid var(--accent); background: linear-gradient(180deg, var(--surface), transparent); border-radius: 0 0 18px 18px; }
-.steps b { display: block; color: var(--muted); font: 500 13px var(--mono); }
-.steps h3 { margin: 14px 0 8px; font-size: 23px; }
-.steps p { margin: 0; color: var(--soft); font-size: 15px; }
-.motto { margin: 56px 0 0; font: 500 clamp(22px, 3vw, 32px)/1.35 var(--display); letter-spacing: -0.01em; }
-.motto span { color: var(--accent); }
-
-/* contact */
-.center { max-width: 780px; margin: 0 auto; }
-.center h2 { max-width: none; margin-bottom: 12px; font-size: clamp(46px, 7vw, 84px); text-align: center; }
-.center > p { margin: 0 auto 44px; max-width: 44ch; color: var(--soft); font-size: 19px; text-align: center; }
-.contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
-.contact .wide { grid-column: 1 / -1; }
-.contact a { color: var(--ink); text-decoration: none; }
-
-@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.vbanner { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 34px; padding: 38px; border: 1px solid transparent; border-radius: 18px; overflow: hidden; background: linear-gradient(#0E1114, #0E1114) padding-box, conic-gradient(from var(--spin), #222930 0 55%, #F0B84A 72%, #fff 76%, #222930 90%) border-box; transition: transform 0.2s ease, box-shadow 0.2s ease; }
-.vbanner::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(70% 120% at 12% 50%, rgba(255, 255, 255, 0.09), transparent 65%), linear-gradient(rgba(221, 225, 229, 0.05) 1px, transparent 1px) 0 0 / 100% 18px, linear-gradient(90deg, rgba(221, 225, 229, 0.05) 1px, transparent 1px) 0 0 / 18px 100%; }
-.vbanner::after { content: ""; position: absolute; inset: 0 auto 0 -60%; width: 40%; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.1), transparent); transition: left 0.7s ease; }
-.vbanner:hover, .vbanner:focus-visible { transform: translateY(-3px); box-shadow: 0 18px 48px -18px rgba(240, 184, 74, 0.45); }
-.vbanner:hover::after, .vbanner:focus-visible::after { left: 120%; }
-.vbanner > * { position: relative; }
-.vmark { display: block; width: 128px; height: 128px; overflow: visible; filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.22)); }
-.vmark polygon { fill: #fff; transform-box: fill-box; transform-origin: 50% 100%; }
-.vmark .base { stroke: #4A525B; stroke-width: 0.5; fill: none; }
-.vname { display: block; font: 700 38px/1.1 var(--mono); letter-spacing: 0.22em; text-transform: uppercase; color: #fff; }
-.vtag { display: block; margin: 10px 0 18px; color: var(--muted); font-size: 15px; line-height: 1.5; }
-.vgo { display: inline-block; padding: 9px 18px; border-radius: 999px; background: var(--accent); color: #0B0D0F; font: 700 13px var(--mono); }
-.vgo b { display: inline-block; margin-left: 6px; transition: transform 0.2s ease; }
-.vbanner:hover .vgo b { transform: translateX(4px); }
-
-.cbtn { --glow: #F0B84A; display: flex; align-items: center; gap: 16px; height: 100%; padding: 22px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
-.cbtn:hover, .cbtn:focus-visible { border-color: var(--glow); transform: translateY(-3px); box-shadow: 0 14px 34px -18px var(--glow); }
-.cbtn.li { --glow: #3C8FE0; }
-.cbtn .ico { flex: none; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); }
-.cbtn .ico svg { width: 27px; height: 27px; }
-.cbtn.li .ico { background: #0A66C2; border-color: #0A66C2; color: #fff; }
-.cbtn.mail .ico { color: var(--accent); }
-.cbtn .t { min-width: 0; line-height: 1.5; }
-.cbtn .k { display: block; color: var(--muted); font: 400 12px var(--mono); }
-.cbtn .v { display: block; font-size: 15px; font-weight: 500; overflow-wrap: anywhere; }
-
-footer { padding-block: 34px 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; text-align: center; }
-
-/* reveal on scroll */
-.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.js .reveal.in { opacity: 1; transform: none; }
-
+/* Vesult link: the real four-slab mark, which lifts in a small wave on hover. */
+.vlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 6px 10px 6px 0;
+  margin: -6px 0;
+}
+.vmark { width: 16px; height: 16px; overflow: visible; flex: none; }
+.vmark polygon {
+  fill: #111;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: fill 0.25s ease;
+}
+.vlink:hover .vmark polygon,
+.vlink:focus-visible .vmark polygon { fill: #1D4ED8; }
 @media (prefers-reduced-motion: no-preference) {
-  .logo .cur { animation: blink 1.1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-  .vbanner { animation: spin 7s linear infinite; }
-  @keyframes spin { to { --spin: 360deg; } }
-  .play .vmark polygon { animation: rise 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.15) backwards; }
-  .play:hover .vmark polygon { animation: rise 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.15) backwards, wave 0.9s ease; }
-  .vmark polygon:nth-of-type(2) { animation-delay: 0.09s !important; }
-  .vmark polygon:nth-of-type(3) { animation-delay: 0.18s !important; }
-  .vmark polygon:nth-of-type(4) { animation-delay: 0.27s !important; }
-  @keyframes rise { from { transform: scaleY(0); opacity: 0; } }
-  @keyframes wave { 40% { transform: scaleY(0.72); } 72% { transform: scaleY(1.07); } }
-  .flag { animation: pulse 2.6s ease infinite; }
-  @keyframes pulse { 50% { box-shadow: 0 0 30px -6px rgba(240, 184, 74, 0.6); } }
+  .vlink:hover .vmark polygon,
+  .vlink:focus-visible .vmark polygon { animation: lift 0.6s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+  .vlink .vmark polygon:nth-of-type(2) { animation-delay: 0.06s; }
+  .vlink .vmark polygon:nth-of-type(3) { animation-delay: 0.12s; }
+  .vlink .vmark polygon:nth-of-type(4) { animation-delay: 0.18s; }
 }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .btn, .tile, .vbanner, .cbtn, .vbanner::after { transition: none; }
-  .btn:hover, .tile:hover, .vbanner:hover, .cbtn:hover { transform: none; }
-  .vbanner::after { display: none; }
+@keyframes lift {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  40% { transform: translateY(-12%) scaleY(1.08); }
 }
 
-@media (max-width: 920px) {
-  .hero { padding-block: 60px 48px; }
-  .hero .wrap, .split { grid-template-columns: minmax(0, 1fr); gap: 52px; }
-  .split.flip > .viz { order: 0; }
-  .tiles { grid-template-columns: minmax(0, 1fr); margin-top: 48px; }
-  .duo, .steps, .stats { grid-template-columns: minmax(0, 1fr); }
-  .deep-body { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .block { padding-block: 88px; }
-}
-@media (max-width: 760px) { .menu { display: none; } }
-@media (max-width: 560px) {
-  body { font-size: 16px; }
-  .wrap { padding-inline: 20px; }
-  .window .body { padding: 18px; font-size: 11.5px; }
-  .intro { font-size: 17px; }
-  .life { justify-content: flex-start; }
-  .sides, .contact { grid-template-columns: minmax(0, 1fr); }
-  .record, .chain { padding: 18px; }
-  .deep summary { padding: 18px 20px; }
-  .deep-body { padding-inline: 20px; }
-  .big { padding: 28px 22px; }
-  .vbanner { gap: 20px; padding: 22px; }
-  .vmark { width: 70px; height: 70px; }
-  .vname { font-size: 21px; letter-spacing: 0.18em; }
-  .vtag { font-size: 13px; }
+@media (max-width: 640px) {
+  .wrap { padding: 40px 20px 80px; gap: 40px; }
+  aside { max-width: none; }
+  aside .photo { max-width: 200px; }
+  .lede { font-size: 20px; }
+  .item { grid-template-columns: 1fr; gap: 4px; }
 }
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="vesult-mark" viewBox="0 0 64 64"><polygon points="4,28 16,38 16,58 4,58"/><polygon points="18.67,10 30.67,20 30.67,58 18.67,58"/><polygon points="33.33,4 45.33,14 45.33,58 33.33,58"/><polygon points="48,20 60,30 60,58 48,58"/></symbol>
-  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.86-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4.5 4.5h15a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2zM3 6.5l9 7 9-7"/></symbol>
-</svg>
-
-<nav class="top" aria-label="Sections">
-  <div class="wrap">
-    <a class="logo" href="#top">AG<span class="cur" aria-hidden="true">_</span></a>
-    <div class="menu" id="nav">
-      <a href="#vesult">Vesult</a>
-      <a href="#factory">Meta-Factory</a>
-      <a href="#admission">Admission</a>
-      <a href="#more">More work</a>
-      <a href="#contact">Contact</a>
-    </div>
-    <a class="btn sm primary" href="mailto:alejandro@vesult.com">Email me</a>
+<aside>
+  <img class="photo" src="photo.jpg" alt="Alejandro Guerra" width="600" height="750">
+  <h1>Alejandro Guerra</h1>
+  <p class="role">CS at Colorado College. Co-founder and CTO of Vesult.</p>
+  <div class="contact mono">
+    <a href="mailto:alejandro@vesult.com">alejandro@vesult.com</a>
+    <a href="https://vesult.com/alejandro" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="vlink" href="https://vesult.com" target="_blank" rel="noopener"><svg class="vmark" viewBox="0 0 64 64" aria-hidden="true"><polygon points="4,28 16,38 16,58 4,58"/><polygon points="18.67,10 30.67,20 30.67,58 18.67,58"/><polygon points="33.33,4 45.33,14 45.33,58 33.33,58"/><polygon points="48,20 60,30 60,58 48,58"/></svg>vesult.com</a>
   </div>
-</nav>
+</aside>
 
 <main>
+  <p class="lede">AI agents are great at writing code and bad at knowing where to stop. I build the fences: what an agent is allowed to touch, what gets checked before it runs, and a record of what it actually did.</p>
 
-<!-- ============ HERO ============ -->
-<header class="hero" id="top">
-  <div class="wrap">
-    <div>
-      <a class="pill" href="#vesult"><svg aria-hidden="true"><use href="#vesult-mark"/></svg>Co-founder &amp; CTO, Vesult</a>
-      <h1><span>Alejandro</span> <span class="last">Guerra</span></h1>
-      <p class="tagline">I design the <em>controls around AI agents.</em></p>
-      <p class="subline">What they may touch, what gets checked before they run, and the record they leave behind.</p>
-      <div class="cta">
-        <a class="btn primary" href="#vesult">See my work &darr;</a>
-        <a class="btn" href="https://vesult.com/alejandro" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
-      </div>
-      <p class="school">Computer science at Colorado College &middot; machine learning research assistant</p>
-    </div>
-    <div>
-      <div class="window" role="img" aria-label="Illustration of the Bounded Admission checker: a plan that sends untrusted email data to send_email is denied, and the same plan with an approved sanitizer step is allowed.">
-        <div class="bar"><i></i><i></i><i></i><span>bounded-admission</span></div>
-        <div class="body">
-          <div class="ln" style="--i:0"><span><span class="p">$</span> check plan_a.json</span></div>
-          <div class="ln" style="--i:1"><span>read_inbound_email</span><span class="dim">untrusted</span></div>
-          <div class="ln" style="--i:2"><span>&darr; draft_reply</span></div>
-          <div class="ln" style="--i:3"><span>&darr; send_email</span><span class="dim">needs trusted</span></div>
-          <div class="ln" style="--i:4"><span class="verdict no">DENY &middot; exit 2</span></div>
-          <div class="ln gap" style="--i:6"><span><span class="p">$</span> check plan_b.json</span></div>
-          <div class="ln" style="--i:7"><span>read_inbound_email</span><span class="dim">untrusted</span></div>
-          <div class="ln" style="--i:8"><span>&darr; approved_sanitizer</span><span class="dim">declared step</span></div>
-          <div class="ln" style="--i:9"><span>&darr; draft_reply &rarr; send_email</span></div>
-          <div class="ln" style="--i:10"><span class="verdict ok">ALLOW &middot; exit 0</span></div>
-        </div>
-      </div>
-      <p class="caption">Simplified. My checker decides this before anything runs.</p>
-    </div>
-  </div>
-</header>
+  <section>
+    <h2>Work</h2>
 
-<div class="wrap">
-  <div class="stats reveal">
-    <div class="stat"><b data-count="947">947</b><span>commits in two governance systems since September 2026</span></div>
-    <div class="stat"><b data-count="1600" data-prefix="~">~1,600</b><span>test functions across those two systems</span></div>
-    <div class="stat"><b data-count="800" data-prefix="~">~800</b><span>lines in the policy checker, small enough to read in one sitting</span></div>
-  </div>
-</div>
-
-<!-- ============ VESULT ============ -->
-<section class="block tint" id="vesult">
-  <div class="wrap">
-    <div class="split reveal">
-      <div>
-        <p class="eyebrow">Vesult &middot; Co-founder &amp; CTO</p>
-        <h2>See where reality drifts from the plan.</h2>
-        <p class="intro">Operational intelligence for the physical world: a continuously updated system of record connecting physical things, their relationships, and the events that change them.</p>
-        <a class="btn vlink" href="https://vesult.com" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#vesult-mark"/></svg>vesult.com &middot; join the waitlist</a>
-      </div>
-      <div class="viz">
-        <div class="record">
-          <div class="head"><svg aria-hidden="true"><use href="#vesult-mark"/></svg>hydraulic pump &middot; unit 14</div>
-          <div class="sides">
-            <div class="side"><small>The plan says</small><strong>In stock, bin 3</strong><span>source: inventory export</span></div>
-            <div class="side obs"><small>Observed</small><strong>Not on shelf</strong><span>source: worker photo, today</span></div>
-          </div>
-          <div class="flag"><span>DISCREPANCY</span><span>both kept, resolve with history</span></div>
-        </div>
-        <p class="caption">Illustrative record. Example values, not customer data.</p>
+    <div class="item">
+      <span class="when mono">2026–</span>
+      <div class="body">
+        <h3>Vesult</h3>
+        <p>A record of physical stuff: equipment, inventory, where things actually are versus where the spreadsheet says they are. When the plan and what someone saw disagree, we keep both and show the difference. I built our team dashboard in Go and the public site and waitlist.</p>
       </div>
     </div>
 
-    <div class="tiles reveal">
-      <article class="tile spot">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M9 9v11"/></svg>
-        <h3>The team dashboard</h3>
-        <p>Built in Go: shared records with schemas and links, a live team board, and a launcher for AI agent sessions. About 9,500 lines and 213 test functions.</p>
-      </article>
-      <article class="tile spot">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>
-        <h3>The public site</h3>
-        <p>vesult.com and its waitlist: signup, notifications, analytics, a privacy page, company mailboxes, and the pipeline that turns our design handoff into the live page.</p>
-      </article>
-      <article class="tile spot">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v14H4zM14 5h6v14h-6zM10 12h4"/></svg>
-        <h3>Nothing gets overwritten</h3>
-        <p>What the plan says and what a person or device observed are stored side by side, so a discrepancy stays visible with its evidence.</p>
-      </article>
-    </div>
-  </div>
-</section>
+    <div class="item">
+      <span class="when mono">2026</span>
+      <div class="body">
+        <h3>Bounded admission</h3>
+        <p>A small checker that reads an agent's plan before it runs. Reading an email is fine. Sending an email is fine. Taking what a stranger wrote and sending it out without anything cleaning it in between is not, and the checker says no. It doesn't guess and it doesn't run anything.</p>
+        <details>
+          <summary>How it works</summary>
+          <div class="more">
+            <p>Checking one tool call at a time misses problems that only show up in combination. So instead the checker takes two JSON files: a plan (the steps and how data flows between them) and a policy (which data is trusted and where it's allowed to go). It returns a verdict and an exit code.</p>
+<pre>python -m bounded_admission check \
+  --plan plan.json --policy policy.json
 
-<!-- ============ GOVERNED META-FACTORY ============ -->
-<section class="block" id="factory">
-  <div class="wrap">
-    <div class="split flip reveal">
-      <div>
-        <p class="eyebrow">Governed Meta-Factory</p>
-        <h2>AI agents that work inside written limits.</h2>
-        <p class="intro">A local workflow where coding agents work only inside written task packets, a human owns every approval, and each step lands in a hash-chained log.</p>
-        <ul class="chips"><li>486 commits</li><li>~850 tests</li><li>~17,000 lines of Python</li></ul>
-      </div>
-      <div class="viz">
-        <ul class="life" aria-label="Task lifecycle">
-          <li style="--i:0">intake</li><li style="--i:1">admit</li><li style="--i:2">claim</li><li style="--i:3">work</li><li style="--i:4">evidence</li><li style="--i:5">close</li><li style="--i:6">finalize</li>
-        </ul>
-        <div class="chain" id="chain">
-          <div class="ev e41">
-            <div class="t" id="t41">event 41 &middot; evidence_recorded</div>
-            <div class="row"><span>previous_hash</span><span>7be1&hellip;02a9</span></div>
-            <div class="row"><span>event_hash</span><span id="h41">c4a9&hellip;f1d3</span></div>
-          </div>
-          <div class="link"></div>
-          <div class="ev e42">
-            <div class="t">event 42 &middot; owner_task_closed</div>
-            <div class="row"><span>previous_hash</span><span>c4a9&hellip;f1d3</span></div>
-            <div class="row"><span>event_hash</span><span>5d02&hellip;8e6b</span></div>
-          </div>
-          <div class="tamper">
-            <button type="button" id="tamper">Try tampering with event 41</button>
-            <output id="status" aria-live="polite">&#10003; chain verifies</output>
-          </div>
-        </div>
-        <p class="caption">Each event stores the hash of the one before it, so an edit to history shows up. Hash values here are illustrative.</p>
-      </div>
-    </div>
-
-    <div class="tiles reveal">
-      <article class="tile spot">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5zM4 7.5 12 12l8-4.5M12 12v9"/></svg>
-        <h3>Task packets</h3>
-        <p>Each task declares what it may read and where it may write. A packet with no write scope is rejected.</p>
-      </article>
-      <article class="tile spot">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 7 20M17 4l-2 16M4 9h17M3 15h17"/></svg>
-        <h3>Approval is a digest</h3>
-        <p>The owner approves a hash of the task, so approval binds to what the task is, not to where it sits in its lifecycle.</p>
-      </article>
-      <article class="tile spot">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8.5 12.5l2.5 2.5 4.5-5"/></svg>
-        <h3>Evidence, not chat logs</h3>
-        <p>An allowlisted runner executes approved checks and records the command, exit code, and a hash of the output.</p>
-      </article>
-    </div>
-
-    <details class="deep">
-      <summary>Read the full write-up</summary>
-      <div class="deep-body">
-        <div>
-          <h4>Problem</h4>
-          <p>A coding agent with broad access can touch anything. Afterward nobody can say what it was allowed to do, who approved it, or whether the record of it was changed. A chat transcript is not evidence.</p>
-        </div>
-        <div>
-          <h4>More of the architecture</h4>
-          <ul>
-            <li><b>Admission.</b> The delivery plan is converted to a graph and checked by the pinned Bounded Admission checker before it can be applied.</li>
-            <li><b>Closing a task</b> binds the approval, the evidence, and the commit together by hash.</li>
-            <li><b>Reviewed lifecycle.</b> Install, upgrade, removal, recovery, and rollback are each a plan the owner reviews before anything changes.</li>
-            <li><b>Team lanes.</b> Several people or agents can work in separate lanes, with an overlap check across lanes.</li>
-          </ul>
-        </div>
-        <div class="full">
-          <h4>Technical decisions</h4>
-          <ul>
-            <li><b>Canonical JSON before hashing,</b> so equal content always has one hash. Each event's hash is SHA-256 over it, and verification recomputes every link.</li>
-            <li><b>The ceiling is not the agent's to raise.</b> Which commands may run, and what is denied outright (paid services, scheduling, deployment, publishing in my install), is set by the host. The workflow cannot widen it.</li>
-            <li><b>Setup is not approval.</b> Installing the kit does not approve the first task. Those are two separate human decisions.</li>
-            <li><b>Fail closed.</b> Intake refuses while another task is active, and a missing Git identity blocks execution instead of guessing one.</li>
-            <li><b>Handoffs live in the repo.</b> Each task ends with a saved record, so the next session starts from it instead of from memory.</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Implementation</h4>
-          <p>A self-contained Python 3.12+ runtime that runs locally with no network service. About 17,000 lines of first-party Python, with about 22,000 lines of tests in 58 test files (roughly 850 test functions). 486 commits between September 1 and November 2, 2026. One launcher drives setup, task intake, one-task-at-a-time execution, and handoff. Later features of the repository, including the plan-admission layer, were delivered as governed tasks through this workflow, each with an approval, an evidence run, and a handoff in the log.</p>
-        </div>
-        <div>
-          <h4>Limits</h4>
-          <p>It is a workflow control, not an operating-system sandbox. The hash chain makes edits to history detectable. It does not prove who made them, and the repository's threat model says so. It makes what an agent was allowed to do, and what it did, checkable afterward. It does not make an agent safe by itself.</p>
-          <h4>Code</h4>
-          <p>The full development repository is private. I also cut a trimmed snapshot with its own tests, released under Apache-2.0. Happy to walk you through it.</p>
-        </div>
-      </div>
-    </details>
-  </div>
-</section>
-
-<!-- ============ BOUNDED ADMISSION ============ -->
-<section class="block tint" id="admission">
-  <div class="wrap">
-    <div class="split reveal">
-      <div>
-        <p class="eyebrow">Bounded Admission</p>
-        <h2>Stop the dangerous plan before it runs.</h2>
-        <p class="intro">Reading a file and sending an email can each be allowed while sending that file by email is not. This deterministic checker catches the combination and denies the plan up front.</p>
-        <ul class="chips"><li>461 commits</li><li>~750 tests</li><li>fails closed</li></ul>
-      </div>
-      <div class="viz">
-        <svg class="graph" viewBox="0 0 360 362" role="img" aria-labelledby="gt gd">
-          <title id="gt">Two versions of one plan: one denied, one allowed</title>
-          <desc id="gd">On the left, an inbound email marked external_unverified flows through draft_reply into send_email, which needs trusted input, and the checker denies it. On the right, the same email passes through an approved sanitizer step first, and the checker allows it.</desc>
-          <defs>
-            <marker id="aw-bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:var(--deny)"/></marker>
-            <marker id="aw-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:var(--allow)"/></marker>
-          </defs>
-          <text class="head" x="12" y="20">PLAN A</text>
-          <text class="head" x="192" y="20">PLAN B</text>
-          <rect class="node" x="12" y="32" width="154" height="46" rx="8"/>
-          <text x="22" y="52">read_inbound_email</text>
-          <text class="dim" x="22" y="68">external_unverified</text>
-          <path class="edgeBad" d="M89 78 V104" marker-end="url(#aw-bad)"/>
-          <rect class="node" x="12" y="106" width="154" height="40" rx="8"/>
-          <text x="22" y="131">draft_reply</text>
-          <path class="edgeBad" d="M89 146 V172" marker-end="url(#aw-bad)"/>
-          <rect class="node" x="12" y="174" width="154" height="46" rx="8"/>
-          <text x="22" y="194">send_email</text>
-          <text class="dim" x="22" y="210">sink needs trusted input</text>
-          <text class="vdeny" x="12" y="250">DENY</text>
-          <text class="tip" x="12" y="268">untrusted data reaches</text>
-          <text class="tip" x="12" y="282">a sink that needs trusted</text>
-          <text class="tip" x="12" y="296">input; no declared step</text>
-          <text class="tip" x="12" y="310">cleans it.</text>
-          <rect class="node" x="192" y="32" width="156" height="46" rx="8"/>
-          <text x="202" y="52">read_inbound_email</text>
-          <text class="dim" x="202" y="68">external_unverified</text>
-          <path class="edgeOk" d="M270 78 V90" marker-end="url(#aw-ok)"/>
-          <rect class="nodeA" x="192" y="92" width="156" height="40" rx="8"/>
-          <text x="202" y="109">approved_sanitizer</text>
-          <text class="dim" x="202" y="123">exact declared step</text>
-          <path class="edgeOk" d="M270 132 V144" marker-end="url(#aw-ok)"/>
-          <rect class="node" x="192" y="146" width="156" height="32" rx="8"/>
-          <text x="202" y="166">draft_reply</text>
-          <path class="edgeOk" d="M270 178 V190" marker-end="url(#aw-ok)"/>
-          <rect class="node" x="192" y="192" width="156" height="46" rx="8"/>
-          <text x="202" y="212">send_email</text>
-          <text class="dim" x="202" y="228">sink needs trusted input</text>
-          <text class="vallow" x="192" y="268">ALLOW</text>
-          <text class="tip" x="192" y="286">the only path to the sink</text>
-          <text class="tip" x="192" y="300">passes a named, approved</text>
-          <text class="tip" x="192" y="314">sanitizing step.</text>
-          <text class="dim" x="12" y="338">Simplified. Real inputs are JSON plans and</text>
-          <text class="dim" x="12" y="351">policies validated by schema.</text>
-        </svg>
-        <p class="caption">The same email-reply task declared two ways. The checker follows labels along the declared edges.</p>
-      </div>
-    </div>
-
-    <div class="tiles reveal">
-      <article class="tile spot">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg>
-        <h3>Deterministic</h3>
-        <p>The same plan, policy, and checker version produce the same bytes out.</p>
-      </article>
-      <article class="tile spot">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3"/></svg>
-        <h3>Closed world</h3>
-        <p>It checks only what is declared, infers nothing, and runs nothing. Bad input is refused, not repaired.</p>
-      </article>
-      <article class="tile spot">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.500 7.500 8 9 4.500-1.500 8-4 8-9V6z"/></svg>
-        <h3>An enforcement hook</h3>
-        <p>A fail-closed Claude Code hook lets a tool call through only if it matches the next node of an admitted plan. It can only narrow permissions.</p>
-      </article>
-    </div>
-
-    <details class="deep">
-      <summary>Read the full write-up</summary>
-      <div class="deep-body">
-        <div>
-          <h4>Problem</h4>
-          <p>Permission checks that look at one tool call at a time miss flows that only exist in combination. Untrusted text steering an agent into a sensitive action has the same shape.</p>
-          <h4>How it works</h4>
-          <p>You give it two JSON documents: a plan, which is a finite acyclic graph of steps with typed data edges and explicit control edges, and a policy, which defines confidentiality and integrity labels and the rules between them. It returns one canonical JSON verdict and an exit code.</p>
-<pre><code style="background:none;padding:0">python -m bounded_admission check \
-  --plan plan.json --policy policy.json --json
-
-<span class="ok">Allow</span> -> exit 0    <span class="no">Deny</span> -> exit 2
-invalid_input / analyzer_failure -> exit 3</code></pre>
-        </div>
-        <div>
-          <h4>What makes it interesting</h4>
-          <ul>
-            <li><b>Sanitizing is an exact declared step.</b> Data loses an untrusted label only by passing through a named approved step in the plan. There is no "looks clean" heuristic.</li>
-            <li><b>Strict input.</b> Files over 1 MiB, duplicate JSON keys, non-UTF-8 text, and graphs over 128 nodes or 512 edges are rejected.</li>
-            <li><b>Pinned by hash.</b> The factory runs the checker only if each of its three files matches a recorded SHA-256, and it checks the files again after the run.</li>
-            <li><b>Supervised runs.</b> A run happens in a throwaway copy of the repository, with a terminal-typed approval bound to a digest. Two supervised runs are recorded on one Windows host.</li>
-            <li><b>A narrow benchmark.</b> On a 9-case synthetic corpus it denied all 6 prohibited compositions, compared against an independent-check baseline. It is synthetic data and a small result.</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Implementation</h4>
-          <p>Standard-library Python 3.12. The checker is about 800 lines, with JSON Schema (draft 2020-12) defining the document formats. Around it: about 1,300 lines of hook code and about 2,600 lines of supervised-run code, with roughly 750 test functions. 461 commits between September 16 and November 13, 2026.</p>
-        </div>
-        <div>
-          <h4>Limits</h4>
-          <p>The hook is a guardrail, not a sandbox. Shell commands and tools it does not mediate sit outside it, and it never asks a human or approves anything itself. The supervised-run approval is unsigned, so a process running as the same user could forge it. Outside the factory, the hook's decision log is plain append-only lines, not a hash chain. The checker reviews a declaration and cannot tell whether the declaration is honest.</p>
-          <h4>Code</h4>
-          <p>The full development repository is private. I also cut a trimmed snapshot, released under Apache-2.0. Happy to walk you through it.</p>
-        </div>
-      </div>
-    </details>
-  </div>
-</section>
-
-<!-- ============ MORE WORK ============ -->
-<section class="block" id="more">
-  <div class="wrap">
-    <div class="reveal">
-      <p class="eyebrow">More work</p>
-      <h2>Beyond agent controls.</h2>
-    </div>
-    <div class="duo reveal">
-      <article class="big spot" id="research">
-        <p class="eyebrow">Research &middot; since September 2025</p>
-        <h3>Machine learning research assistant</h3>
-        <p>Hands-on Python ML work with a Colorado College professor: data cleaning, classification, and regression. Currently developing an AI research question together.</p>
-        <ul class="chips"><li>NumPy</li><li>pandas</li><li>scikit-learn</li></ul>
-        <details class="deep">
-          <summary>What I'm interested in</summary>
-          <div class="deep-body">
-            <div>
-              <ul>
-                <li>Agent security: controlling what an agent can do and showing what it did.</li>
-                <li>Information-flow control: tracking where data came from and where it may go.</li>
-                <li>Verifiable records: hash chains and evidence that survives an audit.</li>
-                <li>Software that runs on the customer's own infrastructure.</li>
-              </ul>
-            </div>
+allow → exit 0   deny → exit 2   bad input → exit 3</pre>
+            <h4>Choices I made on purpose</h4>
+            <ul>
+              <li>Untrusted data only becomes trusted by going through a cleaning step that's named in the plan and approved. No "this looks clean" guessing.</li>
+              <li>It's strict about input. Oversized files, duplicate keys and huge graphs get rejected, not repaired.</li>
+              <li>My agent setup only runs it if its files match a recorded hash, and checks them again afterward.</li>
+              <li>There's also a Claude Code hook that only lets a tool call through if it matches the next step of a plan that already passed.</li>
+            </ul>
+            <h4>What it doesn't do</h4>
+            <p>The hook is a guardrail, not a sandbox: shell commands it doesn't see are outside it. And the checker can only judge the plan it's given. It can't tell whether the plan is honest. I tested it on a small made-up set of 9 cases, where it caught all 6 bad ones. That's a small result and I treat it like one.</p>
+            <p>Standard-library Python. The code is private, with a trimmed open-source snapshot. Happy to walk you through it.</p>
           </div>
         </details>
-      </article>
+      </div>
+    </div>
 
-      <article class="big spot" id="trucking">
-        <p class="eyebrow">Startup discovery &middot; Dodge City, Kansas</p>
-        <h3>Tested the idea before writing the code.</h3>
-        <p>A bilingual filing-help service for small trucking carriers. I contacted five, spoke with three, found no urgent need, and paused before forming a company or writing software.</p>
-        <ul class="chips"><li>English + Spanish</li><li>Oct&ndash;Nov 2026</li></ul>
-        <details class="deep">
-          <summary>The full story</summary>
-          <div class="deep-body">
-            <div>
-              <h4>The idea</h4>
-              <p>Small own-authority carriers in Southwest Kansas, many of them Spanish-first, face quarterly IFTA fuel-tax returns and IFTA and UCR renewals. I designed a bilingual filing-help service around them: a human-checked quarterly IFTA worksheet and a renewal checklist, priced at $200. The carrier files and pays itself, and I would hold no credentials.</p>
-            </div>
-            <div>
-              <h4>What I built before spending on a product</h4>
-              <ul>
-                <li>A bilingual carrier screen with a code book, and Spanish and English consent scripts.</li>
-                <li>A written discovery plan with kill thresholds and counting rules, and a blind-recount protocol for the tally.</li>
-                <li>Call scripts for the state fuel-tax and registration offices, and a one-page IFTA and UCR explainer.</li>
-                <li>A decision log. It records what I refused to build: no software and no English-proficiency work.</li>
-              </ul>
-            </div>
-            <div>
-              <h4>Decision</h4>
-              <p>Three conversations is too few to confirm or kill the idea. I am studying the industry before I return. No product was built.</p>
-            </div>
+    <div class="item">
+      <span class="when mono">2026</span>
+      <div class="body">
+        <h3>The factory</h3>
+        <p>My setup for working with coding agents. Every task is a written packet that says what it can read and where it can write. I approve the task itself, not a chat message about it. Every step lands in a log chained to the last one, so nobody, me included, can quietly rewrite what happened.</p>
+        <details>
+          <summary>The write-up</summary>
+          <div class="more">
+            <p>The problem: an agent with broad access can touch anything, and afterward nobody can say what it was allowed to do, who approved it, or whether the record was changed. A chat transcript isn't evidence.</p>
+            <h4>How it works</h4>
+            <ul>
+              <li>A task packet with no write scope gets rejected.</li>
+              <li>I approve a hash of the task, so the approval is tied to what the task actually is.</li>
+              <li>Checks run through an allowlisted runner that records the command, the exit code and a hash of the output.</li>
+              <li>Closing a task ties the approval, the evidence and the commit together.</li>
+              <li>Each task ends with a saved handoff, so the next session starts from that instead of from memory.</li>
+            </ul>
+            <h4>Choices I made on purpose</h4>
+            <ul>
+              <li>The agent can't raise its own limits. What may run, and what's denied outright (paying for things, deploying, publishing), is set outside the workflow.</li>
+              <li>Installing it doesn't approve the first task. Those are two separate decisions.</li>
+              <li>When something's missing, it stops instead of guessing.</li>
+            </ul>
+            <h4>What it doesn't do</h4>
+            <p>It's a workflow control, not a sandbox. The chained log makes edits to history easy to spot, but it doesn't prove who made them. It makes what an agent did checkable afterward. It doesn't make an agent safe on its own.</p>
+            <p>Local Python, no server. Later features of this project were built as tasks run through the factory itself. The code is private, with a trimmed open-source snapshot.</p>
           </div>
         </details>
-      </article>
+      </div>
     </div>
-  </div>
-</section>
 
-<!-- ============ HOW I WORK ============ -->
-<section class="block tint" id="how">
-  <div class="wrap reveal">
-    <p class="eyebrow">How I work</p>
-    <h2>I design. Agents build. Evidence decides.</h2>
-    <ol class="steps">
-      <li><b>01</b><h3>Design</h3><p>I design the system: what it does, what it may touch, and where it has to stop.</p></li>
-      <li><b>02</b><h3>Build</h3><p>I direct AI coding agents (Claude Code and Codex) to write the code.</p></li>
-      <li><b>03</b><h3>Verify</h3><p>Tests, audits, and written records check the result, and my write-ups say what each system does not do.</p></li>
-    </ol>
-    <p class="motto">Build fast, measure honestly, <span>stop what doesn't work.</span></p>
-  </div>
-</section>
-
-<!-- ============ CONTACT ============ -->
-<section class="block" id="contact">
-  <div class="wrap">
-    <div class="center reveal">
-      <h2>Let's talk.</h2>
-      <p>Happy to talk about agent governance, operational data, or research.</p>
-      <ul class="contact">
-        <li class="wide">
-          <a class="vbanner" id="vbanner" href="https://vesult.com" target="_blank" rel="noopener">
-            <svg class="vmark" viewBox="0 0 64 64" aria-hidden="true">
-              <path class="base" d="M-2 58.5H66M0 56.5v4M64 56.5v4"/>
-              <polygon points="4,28 16,38 16,58 4,58"/>
-              <polygon points="18.67,10 30.67,20 30.67,58 18.67,58"/>
-              <polygon points="33.33,4 45.33,14 45.33,58 33.33,58"/>
-              <polygon points="48,20 60,30 60,58 48,58"/>
-            </svg>
-            <span>
-              <span class="vname">Vesult</span>
-              <span class="vtag">Operational intelligence for the physical world.</span>
-              <span class="vgo">vesult.com<b aria-hidden="true">&rarr;</b></span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="cbtn li" href="https://vesult.com/alejandro" target="_blank" rel="noopener">
-            <span class="ico"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></span>
-            <span class="t"><span class="k">linkedin</span><span class="v">vesult.com/alejandro</span></span>
-          </a>
-        </li>
-        <li>
-          <a class="cbtn mail" href="mailto:alejandro@vesult.com">
-            <span class="ico"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>
-            <span class="t"><span class="k">email</span><span class="v">alejandro@vesult.com</span></span>
-          </a>
-        </li>
-        <li class="wide" data-cfg-block="resume" hidden><a data-cfg="resume" href="#" style="color:var(--accent)">Resume (PDF)</a></li>
-      </ul>
+    <div class="item">
+      <span class="when mono">2025–</span>
+      <div class="body">
+        <h3>ML research</h3>
+        <p>Research assistant for a professor at Colorado College since September 2025. Python, NumPy, pandas, scikit-learn: cleaning data, classification, regression. Right now we're working out a research question together.</p>
+      </div>
     </div>
-  </div>
-</section>
 
+    <div class="item">
+      <span class="when mono">2026</span>
+      <div class="body">
+        <h3>An idea I didn't build</h3>
+        <p>Filing help in English and Spanish for small trucking companies in Dodge City, Kansas. I reached out to five, talked to three, and none of them were hurting enough to pay for it. So I stopped before writing any code.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How I work</h2>
+    <p>I design the system and decide what it's allowed to do. AI agents (Claude Code and Codex) write most of the code. Then tests, audits and my own write-ups check the result, including what it doesn't do.</p>
+  </section>
 </main>
 
-<footer>Alejandro Guerra &middot; Updated December 2026</footer>
-
-<script>
-(function () {
-  "use strict";
-  // Fill this in and the resume link appears. Leave it empty to keep it hidden.
-  var CONFIG = {
-    resume: ""           // e.g. "resume.pdf"
-  };
-  Object.keys(CONFIG).forEach(function (key) {
-    var val = CONFIG[key];
-    if (!val) return;
-    document.querySelectorAll('[data-cfg="' + key + '"]').forEach(function (a) { a.setAttribute("href", val); });
-    document.querySelectorAll('[data-cfg-block="' + key + '"]').forEach(function (b) { b.hidden = false; });
-  });
-
-  // Hash chain demo.
-  var chain = document.getElementById("chain");
-  var tamper = document.getElementById("tamper");
-  tamper.addEventListener("click", function () {
-    var broken = chain.classList.toggle("broken");
-    document.getElementById("t41").textContent = "event 41 · evidence_recorded" + (broken ? " (edited)" : "");
-    document.getElementById("h41").textContent = broken ? "91fe…3b07" : "c4a9…f1d3";
-    document.getElementById("status").textContent = broken ? "✗ event 42 previous_hash mismatch" : "✓ chain verifies";
-    tamper.textContent = broken ? "Undo the edit" : "Try tampering with event 41";
-  });
-
-  // Highlight that follows the pointer on cards.
-  document.querySelectorAll(".spot").forEach(function (el) {
-    el.addEventListener("pointermove", function (e) {
-      var r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", (e.clientX - r.left) + "px");
-      el.style.setProperty("--my", (e.clientY - r.top) + "px");
-    });
-  });
-
-  if (!window.IntersectionObserver) return;
-  var animate = document.documentElement.classList.contains("js");
-
-  // Count the big numbers up the first time they are seen.
-  function countUp(el) {
-    var end = Number(el.getAttribute("data-count"));
-    var prefix = el.getAttribute("data-prefix") || "";
-    var start = null;
-    function frame(now) {
-      if (start === null) start = now;
-      var p = Math.min((now - start) / 1300, 1);
-      el.textContent = prefix + Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString("en-US");
-      if (p < 1) requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  }
-
-  // Sections slide in as they are scrolled to.
-  var seen = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (!en.isIntersecting) return;
-      en.target.classList.add("in");
-      if (animate) en.target.querySelectorAll("[data-count]").forEach(countUp);
-      seen.unobserve(en.target);
-    });
-  }, { rootMargin: "0px 0px -8% 0px" });
-  document.querySelectorAll(".reveal").forEach(function (el) { seen.observe(el); });
-
-  // Highlight the current section in the top bar.
-  var links = Array.prototype.slice.call(document.querySelectorAll("#nav a"));
-  var spy = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (!en.isIntersecting) return;
-      links.forEach(function (a) { a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + en.target.id)); });
-    });
-  }, { rootMargin: "-40% 0px -55% 0px" });
-  ["top", "vesult", "factory", "admission", "more", "how", "contact"].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) spy.observe(el);
-  });
-
-  // The Vesult slabs rise when the banner scrolls into view.
-  var banner = document.getElementById("vbanner");
-  new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) { banner.classList.toggle("play", en.isIntersecting); });
-  }, { threshold: 0.35 }).observe(banner);
-})();
-</script>
-
+</div>
 </body>
 </html>
